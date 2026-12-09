@@ -16,7 +16,10 @@ true)
 ;;
 esac
 
-local_ipv4=$(curl http://169.254.169.254/latest/meta-data/local-ipv4)
+# IMDSv2 (Ubuntu 24.04 AMIs are registered with ImdsSupport=v2.0, IMDSv1 returns 401)
+imds_token=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+local_ipv4=$(curl -s -H "X-aws-ec2-metadata-token: $imds_token" http://169.254.169.254/latest/meta-data/local-ipv4)
+echo "*** local_ipv4=$local_ipv4"
 runtime_sh=${runtime}
 k8_version_sh=${k8_version}
 k8s_config_sh=${k8s_config}
