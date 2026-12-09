@@ -16,7 +16,7 @@ data "aws_ami" "master" {
   filter {
     name = "name"
     values = [
-      "ubuntu-pro-server/images/hvm-ssd/ubuntu-*"
+      "ubuntu/images/hvm-ssd*/ubuntu-*-${var.work_pc.ubuntu_version}-${local.arch}-server-*"
     ]
   }
 
